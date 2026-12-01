@@ -1,0 +1,138 @@
+/* ==========================================================================
+   SOREL Mediterranean Kitchen — ADMIN PANEL design system
+   Deliberately different from the public site: a calm, functional back-office
+   look (light surface, dark sidebar, single brand accent) built for fast
+   daily use by restaurant staff, not for guests.
+   ========================================================================== */
+:root{
+  --a-bg:#f3f4f2; --a-surface:#ffffff; --a-sidebar:#211b18; --a-sidebar-text:#c9ccc3;
+  --a-ink:#302722; --a-muted:#73776c; --a-border:#e4e3dc; --a-accent:#b96f50; --a-accent-ink:#211b18;
+  --a-success:#4c7c52; --a-success-bg:#e9f3ea; --a-warn:#a9772f; --a-warn-bg:#faf0dd;
+  --a-danger:#b4543f; --a-danger-bg:#faeae7; --a-info:#4a6a86; --a-info-bg:#e9f0f5;
+  --a-radius:7px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--a-bg);color:var(--a-ink);font-family:'Manrope',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%}
+/* The mobile sidebar sits off-screen via translateX(-100%) while position:fixed;
+   without this, that off-canvas box still counts toward the page's scrollable width. */
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+h1,h2,h3{font-family:'Noto Serif Armenian',serif;font-weight:500;margin:0}
+
+/* ---------------- Login screen ---------------- */
+.a-login{min-height:100svh;display:grid;place-items:center;background:var(--a-sidebar);color:#fff;padding:24px}
+.a-login-box{width:100%;max-width:380px;background:#1f251e;padding:42px 36px;border:1px solid #ffffff14}
+.a-login-box .a-mark{font:600 36px 'Noto Serif Armenian',serif;color:var(--a-accent);margin-bottom:6px}
+.a-login-box h1{font-size:22px;color:#fff;margin-bottom:6px}
+.a-login-box p.sub{font-size:12px;color:#9ea197;margin:0 0 26px}
+.a-login-box label{display:block;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#9ea197;margin:16px 0 8px}
+.a-login-box input{width:100%;background:#ffffff0d;border:1px solid #ffffff2a;color:#fff;padding:13px 14px;font-size:13px;outline:none}
+.a-login-box input:focus{border-color:var(--a-accent)}
+.a-login-box button{width:100%;margin-top:24px;background:var(--a-accent);color:var(--a-accent-ink);border:0;padding:15px;font:700 11px/1 'Manrope',sans-serif;letter-spacing:1px;cursor:pointer}
+.a-login-box .a-error{color:#e39485;font-size:12px;margin-top:14px;min-height:16px}
+.a-login-box .a-demo-hint{margin-top:22px;padding:14px;background:#ffffff0a;font-size:11px;line-height:1.7;color:#9ea197;border-left:2px solid var(--a-accent)}
+
+/* ---------------- Shell layout ---------------- */
+.a-shell{display:flex;min-height:100vh}
+.a-sidebar{width:232px;flex:0 0 232px;background:var(--a-sidebar);color:var(--a-sidebar-text);display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:40}
+.a-brand{display:flex;align-items:center;gap:10px;padding:24px 22px;border-bottom:1px solid #ffffff12}
+.a-brand .a-mark{font:600 26px 'Noto Serif Armenian',serif;color:var(--a-accent)}
+.a-brand div{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#fff}
+.a-brand small{display:block;font-size:8px;letter-spacing:2px;font-weight:500;color:#8c8f83;margin-top:3px}
+.a-nav{flex:1;padding:14px 10px;overflow-y:auto}
+.a-nav button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--a-sidebar-text);padding:12px 12px;font-size:12.5px;text-align:left;cursor:pointer;border-radius:var(--a-radius);transition:.15s}
+.a-nav button:hover{background:#ffffff0d;color:#fff}
+.a-nav button.active{background:var(--a-accent);color:var(--a-accent-ink);font-weight:700}
+.a-nav .a-nav-icon{width:18px;text-align:center}
+.a-sidebar-foot{padding:16px 12px;border-top:1px solid #ffffff12;display:flex;flex-direction:column;gap:6px}
+.a-sidebar-foot button,.a-sidebar-foot a{display:block;background:none;border:0;color:#9ea197;font-size:11px;padding:10px 12px;text-align:left;cursor:pointer;border-radius:var(--a-radius)}
+.a-sidebar-foot button:hover,.a-sidebar-foot a:hover{background:#ffffff0d;color:#fff}
+
+.a-main{flex:1;margin-left:232px;min-height:100vh;display:flex;flex-direction:column}
+.a-topbar{height:72px;flex:0 0 72px;background:var(--a-surface);border-bottom:1px solid var(--a-border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:20}
+.a-topbar h1{font-size:21px}
+.a-topbar .a-date{font-size:11px;color:var(--a-muted)}
+.a-topbar-right{display:flex;align-items:center;gap:14px}
+.a-lang-switch{display:flex;border:1px solid var(--a-border);border-radius:var(--a-radius);overflow:hidden}
+.a-lang-switch button{background:none;border:0;padding:8px 11px;font:700 10px/1 'Manrope',sans-serif;color:var(--a-muted);cursor:pointer}
+.a-lang-switch button.active{background:var(--a-accent);color:var(--a-accent-ink)}
+.a-menu-toggle{display:none;background:none;border:1px solid var(--a-border);border-radius:var(--a-radius);width:38px;height:38px;cursor:pointer}
+
+.a-content{padding:28px;flex:1}
+.a-view{display:none}
+.a-view.active{display:block;animation:aFade .3s ease}
+@keyframes aFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------------- Cards / stats ---------------- */
+.a-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:30px}
+.a-stat-card{background:var(--a-surface);border:1px solid var(--a-border);border-radius:var(--a-radius);padding:20px}
+.a-stat-card .n{font:600 32px 'Manrope',sans-serif;line-height:1}
+.a-stat-card .l{font-size:11px;color:var(--a-muted);margin-top:8px}
+.a-card{background:var(--a-surface);border:1px solid var(--a-border);border-radius:var(--a-radius);padding:24px;margin-bottom:22px}
+.a-card h2{font-size:18px;margin-bottom:16px}
+.a-two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.a-req-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--a-border);font-size:12.5px}
+.a-req-item:last-child{border-bottom:0}
+
+/* ---------------- Tables (data grids) ---------------- */
+.a-table-wrap{overflow-x:auto}
+table.a-table{width:100%;border-collapse:collapse;font-size:12.5px}
+table.a-table th{text-align:left;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--a-muted);padding:10px 12px;border-bottom:2px solid var(--a-border);white-space:nowrap}
+table.a-table td{padding:12px;border-bottom:1px solid var(--a-border);vertical-align:middle}
+table.a-table tr:hover td{background:#fafaf8}
+.a-badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.3px}
+.a-badge.free,.a-badge.confirmed,.a-badge.completed,.a-badge.ready{background:var(--a-success-bg);color:var(--a-success)}
+.a-badge.reserved,.a-badge.pending,.a-badge.new{background:var(--a-warn-bg);color:var(--a-warn)}
+.a-badge.occupied,.a-badge.cancelled{background:var(--a-danger-bg);color:var(--a-danger)}
+.a-badge.awaiting,.a-badge.preparing,.a-badge.accepted{background:var(--a-info-bg);color:var(--a-info)}
+.a-badge.service{background:#f0e6f5;color:#7a4f87}
+.a-row-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ---------------- Buttons & forms ---------------- */
+.a-btn{display:inline-flex;align-items:center;gap:6px;background:var(--a-ink);color:#fff;border:0;border-radius:var(--a-radius);padding:10px 16px;font:700 11px/1 'Manrope',sans-serif;cursor:pointer;transition:.15s}
+.a-btn:hover{opacity:.85}
+.a-btn.gold{background:var(--a-accent);color:var(--a-accent-ink)}
+.a-btn.ghost{background:none;border:1px solid var(--a-border);color:var(--a-ink)}
+.a-btn.danger{background:var(--a-danger);color:#fff}
+.a-btn.sm{padding:7px 11px;font-size:10px}
+.a-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.a-filters{display:flex;flex-wrap:wrap;gap:8px}
+.a-filters button{background:var(--a-surface);border:1px solid var(--a-border);border-radius:20px;padding:8px 14px;font-size:11px;cursor:pointer;color:var(--a-muted)}
+.a-filters button.active{background:var(--a-ink);color:#fff;border-color:var(--a-ink)}
+.a-field{margin-bottom:16px}
+.a-field label{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--a-muted);margin-bottom:7px}
+.a-field input,.a-field select,.a-field textarea{width:100%;border:1px solid var(--a-border);border-radius:var(--a-radius);padding:11px 13px;font:400 13px 'Manrope',sans-serif;background:#fff;color:var(--a-ink);outline:none}
+.a-field input:focus,.a-field select:focus,.a-field textarea:focus{border-color:var(--a-accent)}
+.a-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.a-lang-tabs{display:flex;gap:6px;margin-bottom:12px}
+.a-lang-tabs button{background:var(--a-bg);border:1px solid var(--a-border);border-radius:var(--a-radius);padding:7px 12px;font-size:10px;cursor:pointer}
+.a-lang-tabs button.active{background:var(--a-ink);color:#fff}
+
+/* ---------------- Modal ---------------- */
+.a-modal-overlay{position:fixed;inset:0;background:#1a1d1980;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.a-modal-overlay.open{display:flex}
+.a-modal{background:#fff;border-radius:10px;width:100%;max-width:520px;max-height:88vh;overflow:auto;padding:28px}
+.a-modal h2{margin-bottom:18px}
+.a-modal-close{float:right;background:none;border:0;font-size:18px;cursor:pointer;color:var(--a-muted)}
+
+/* ---------------- Empty state ---------------- */
+.a-empty{text-align:center;padding:50px 20px;color:var(--a-muted);font-size:13px}
+
+/* ---------------- Toasts (shared look) ---------------- */
+#a-toast-root{position:fixed;right:24px;bottom:24px;z-index:400;display:flex;flex-direction:column;gap:10px}
+.a-toast{background:var(--a-ink);color:#fff;padding:13px 18px;border-radius:var(--a-radius);font-size:12.5px;box-shadow:0 15px 35px #0003;border-left:3px solid var(--a-accent)}
+
+/* ---------------- Responsive ---------------- */
+@media(max-width:980px){
+  .a-sidebar{transform:translateX(-100%);transition:transform .25s ease;box-shadow:20px 0 40px #0004}
+  .a-sidebar.open{transform:translateX(0)}
+  .a-main{margin-left:0}
+  .a-menu-toggle{display:block}
+  .a-two-col{grid-template-columns:1fr}
+  .a-grid-2{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .a-content{padding:16px}
+  .a-topbar{padding:0 16px}
+  .a-card{padding:18px}
+}

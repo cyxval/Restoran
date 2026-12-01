@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#211b18">
+  <title>SOREL Mediterranean Kitchen — Ադմինիստրատիվ վահանակ</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171b16'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23c9b28b' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div id="a-toast-root"></div>
+
+  <!-- ============== LOGIN ============== -->
+  <div class="a-login" id="a-login">
+    <div class="a-login-box">
+      <div class="a-mark">S·</div>
+      <h1 data-i18n="a.login.title">Աշխատակիցների մուտք</h1>
+      <p class="sub" data-i18n="a.login.sub">SOREL Mediterranean Kitchen կառավարման վահանակ</p>
+      <form id="a-login-form">
+        <label data-i18n="a.login.user">Օգտանուն</label>
+        <input id="a-login-user" type="text" autocomplete="username" required>
+        <label data-i18n="a.login.pass">Գաղտնաբառ</label>
+        <input id="a-login-pass" type="password" autocomplete="current-password" required>
+        <button type="submit" data-i18n="a.login.btn">Մուտք</button>
+        <p class="a-error" id="a-login-error"></p>
+      </form>
+      <div class="a-demo-hint">
+        <strong data-i18n="a.login.demo">Դեմո մուտք</strong>: admin / sorel2026<br>
+        This is a client-side demo login only — replace with real backend authentication before going live.
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== SHELL ============== -->
+  <div class="a-shell" id="a-shell" style="display:none">
+    <aside class="a-sidebar" id="a-sidebar">
+      <div class="a-brand">
+        <span class="a-mark">S·</span>
+        <div>SOREL<small>MEDITERRANEAN STAFF</small></div>
+      </div>
+      <nav class="a-nav">
+        <button data-view="dashboard" class="active"><span class="a-nav-icon">▦</span> <span data-i18n="a.nav.dashboard">Դաշբորդ</span></button>
+        <button data-view="tables"><span class="a-nav-icon">⛶</span> <span data-i18n="a.nav.tables">Սեղաններ</span></button>
+        <button data-view="bookings"><span class="a-nav-icon">🗓</span> <span data-i18n="a.nav.bookings">Ամրագրումներ</span></button>
+        <button data-view="orders"><span class="a-nav-icon">🧾</span> <span data-i18n="a.nav.orders">Պատվերներ</span></button>
+        <button data-view="menu"><span class="a-nav-icon">🍽</span> <span data-i18n="a.nav.menu">Մենյու</span></button>
+        <button data-view="gallery"><span class="a-nav-icon">🖼</span> <span data-i18n="a.nav.gallery">Պատկերասրահ</span></button>
+        <button data-view="reviews"><span class="a-nav-icon">★</span> <span data-i18n="a.nav.reviews">Կարծիքներ</span></button>
+        <button data-view="staff"><span class="a-nav-icon">👤</span> <span data-i18n="a.nav.staff">Աշխատակիցներ</span></button>
+        <button data-view="settings"><span class="a-nav-icon">⚙</span> <span data-i18n="a.nav.settings">Կարգավորումներ</span></button>
+      </nav>
+      <div class="a-sidebar-foot">
+        <a href="index.html" target="_blank" data-i18n="a.nav.site">Բացել կայքը</a>
+        <button id="a-logout-btn" data-i18n="a.nav.logout">Ելք</button>
+      </div>
+    </aside>
+
+    <div class="a-main">
+      <div class="a-topbar">
+        <div style="display:flex;align-items:center;gap:14px">
+          <button class="a-menu-toggle" id="a-menu-toggle">☰</button>
+          <h1 id="a-topbar-title" data-i18n="a.nav.dashboard">Դաշբորդ</h1>
+        </div>
+        <div class="a-topbar-right">
+          <span class="a-date" id="a-date"></span>
+          <div class="a-lang-switch">
+            <button data-lang="hy" class="active">ՀԱՅ</button><button data-lang="ru">РУС</button><button data-lang="en">ENG</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="a-content">
+        <!-- ---------- DASHBOARD ---------- -->
+        <div class="a-view active" id="view-dashboard">
+          <h2 style="margin-bottom:18px" data-i18n="a.dash.title">Ընդհանուր պատկեր՝ այսօր</h2>
+          <div class="a-stat-grid" id="a-stat-grid"></div>
+          <div class="a-card">
+            <h2 data-i18n="a.dash.requests">Հյուրերի հարցումներ</h2>
+            <div id="a-requests-list"></div>
+          </div>
+        </div>
+
+        <!-- ---------- TABLES ---------- -->
+        <div class="a-view" id="view-tables">
+          <div class="a-toolbar">
+            <h2 data-i18n="a.tables.title">Սեղանների կառավարում</h2>
+            <button class="a-btn gold" id="a-add-table-btn" data-i18n="a.tables.add">+ Ավելացնել սեղան</button>
+          </div>
+          <div class="a-card a-table-wrap">
+            <table class="a-table">
+              <thead><tr><th data-i18n="a.tables.number">Համար</th><th data-i18n="a.tables.capacity">Տեղեր</th><th data-i18n="a.tables.zone">Գոտի</th><th data-i18n="a.tables.status">Կարգավիճակ</th><th data-i18n="a.common.actions">Գործողություններ</th></tr></thead>
+              <tbody id="a-tables-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ---------- BOOKINGS ---------- -->
+        <div class="a-view" id="view-bookings">
+          <div class="a-toolbar">
+            <h2 data-i18n="a.bookings.title">Ամրագրումներ</h2>
+            <button class="a-btn ghost" id="a-export-bookings" data-i18n="a.bookings.export">Արտահանել CSV</button>
+          </div>
+          <div class="a-filters" id="bookings-filters" style="margin-bottom:16px">
+            <button data-filter="all" class="active" data-i18n="a.bookings.all">Բոլորը</button>
+            <button data-filter="pending">Pending</button>
+            <button data-filter="confirmed">Confirmed</button>
+            <button data-filter="cancelled">Cancelled</button>
+            <button data-filter="completed">Completed</button>
+          </div>
+          <div class="a-card a-table-wrap">
+            <table class="a-table">
+              <thead><tr><th data-i18n="a.common.name">Անուն</th><th data-i18n="a.common.phone">Հեռախոս</th><th data-i18n="a.common.date">Ամսաթիվ</th><th data-i18n="a.common.time">Ժամ</th><th data-i18n="a.common.guests">Հյուրեր</th><th data-i18n="a.common.table">Սեղան</th><th data-i18n="a.common.status">Կարգավիճակ</th><th data-i18n="a.common.actions">Գործողություններ</th></tr></thead>
+              <tbody id="a-bookings-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ---------- ORDERS ---------- -->
+        <div class="a-view" id="view-orders">
+          <h2 style="margin-bottom:18px" data-i18n="a.orders.title">Պատվերներ</h2>
+          <div class="a-card a-table-wrap">
+            <table class="a-table">
+              <thead><tr><th data-i18n="a.common.name">Հաճախորդ</th><th data-i18n="a.menu.title">Կազմ</th><th data-i18n="a.orders.total">Գումար</th><th data-i18n="a.common.table">Սեղան / Առաքում</th><th data-i18n="a.common.status">Կարգավիճակ</th></tr></thead>
+              <tbody id="a-orders-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ---------- MENU ---------- -->
+        <div class="a-view" id="view-menu">
+          <div class="a-toolbar">
+            <h2 data-i18n="a.menu.title">Մենյուի կառավարում</h2>
+            <button class="a-btn gold" id="a-add-item-btn" data-i18n="a.menu.add">+ Ավելացնել ուտեստ</button>
+          </div>
+          <div class="a-card a-table-wrap">
+            <table class="a-table">
+              <thead><tr><th data-i18n="a.common.name">Անուն</th><th data-i18n="a.common.category">Կատեգորիա</th><th data-i18n="a.common.price">Գին</th><th data-i18n="a.menu.popular">Հայտնի</th><th data-i18n="a.common.actions">Գործողություններ</th></tr></thead>
+              <tbody id="a-menu-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ---------- GALLERY ---------- -->
+        <div class="a-view" id="view-gallery">
+          <h2 style="margin-bottom:18px" data-i18n="a.gallery.title">Պատկերասրահի կառավարում</h2>
+          <div class="a-card">
+            <div class="a-grid-2">
+              <div class="a-field"><label data-i18n="a.gallery.url">Նկարի հղում</label><input id="a-gallery-url" type="text" placeholder="https://..."></div>
+              <div class="a-field"><label data-i18n="a.common.name">Պիտակ</label><input id="a-gallery-label" type="text" placeholder="THE FOOD"></div>
+            </div>
+            <button class="a-btn gold" id="a-gallery-add" data-i18n="a.gallery.add">+ Ավելացնել լուսանկար</button>
+          </div>
+          <div class="a-card" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px" id="a-gallery-grid"></div>
+        </div>
+
+        <!-- ---------- REVIEWS ---------- -->
+        <div class="a-view" id="view-reviews">
+          <h2 style="margin-bottom:18px" data-i18n="a.reviews.title">Կարծիքների մոդերացիա</h2>
+          <div id="a-reviews-list"></div>
+        </div>
+
+        <!-- ---------- STAFF ---------- -->
+        <div class="a-view" id="view-staff">
+          <h2 style="margin-bottom:18px" data-i18n="a.staff.title">Աշխատակիցներ և դերեր</h2>
+          <div class="a-card">
+            <div class="a-grid-2">
+              <div class="a-field"><label data-i18n="a.common.name">Անուն</label><input id="a-staff-name" type="text"></div>
+              <div class="a-field"><label data-i18n="a.common.status">Դեր</label>
+                <select id="a-staff-role">
+                  <option value="manager">Manager</option><option value="waiter">Waiter</option><option value="chef">Chef</option><option value="host">Host</option>
+                </select>
+              </div>
+            </div>
+            <button class="a-btn gold" id="a-staff-add" data-i18n="a.staff.add">+ Ավելացնել աշխատակից</button>
+          </div>
+          <div class="a-card" id="a-staff-list"></div>
+        </div>
+
+        <!-- ---------- SETTINGS ---------- -->
+        <div class="a-view" id="view-settings">
+          <h2 style="margin-bottom:18px" data-i18n="a.settings.title">Ռեստորանի կարգավորումներ</h2>
+          <div class="a-card" style="max-width:640px">
+            <div class="a-field"><label data-i18n="addr.label">Հասցե</label><input id="set-address" type="text"></div>
+            <div class="a-grid-2">
+              <div class="a-field"><label data-i18n="phone.label">Հեռախոս</label><input id="set-phone" type="text"></div>
+              <div class="a-field"><label>WhatsApp</label><input id="set-whatsapp" type="text"></div>
+            </div>
+            <div class="a-grid-2">
+              <div class="a-field"><label>Instagram</label><input id="set-instagram" type="text"></div>
+              <div class="a-field"><label>Facebook</label><input id="set-facebook" type="text"></div>
+            </div>
+            <div class="a-grid-2">
+              <div class="a-field"><label data-i18n="a.common.time">Ժամեր (սկիզբ)</label><input id="set-hours-from" type="time"></div>
+              <div class="a-field"><label data-i18n="a.common.time">Ժամեր (ավարտ)</label><input id="set-hours-to" type="time"></div>
+            </div>
+            <button class="a-btn gold" id="a-settings-save" data-i18n="a.settings.save">Պահպանել կարգավորումները</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- generic modal used by Tables / Menu / QR -->
+  <div class="a-modal-overlay" id="a-generic-modal">
+    <div class="a-modal">
+      <button class="a-modal-close">✕</button>
+      <div class="a-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
